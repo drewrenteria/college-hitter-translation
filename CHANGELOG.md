@@ -1,5 +1,21 @@
 # Changelog
 
+**Dec 11, 2026.** Findings tab reorganized so the first screen says what to do
+with the results, and the page's labels toned down.
+
+- The four-number strip under the intro is replaced by three recommendations:
+  discount college on-base, adjust for schedule below Triple-A but not for power,
+  and read the watchlist as tiers.
+- Recommendations now follow the five findings directly. The definitions block
+  moved to the start of the Appendix, with a pointer from the Findings tab.
+- "Validated on draft classes the equations never saw" was on the first screen
+  three times. It is there once now.
+- Byline, tabs, margin labels, callout labels, definitions and calculator labels
+  are in sentence case. Table headers stay uppercase.
+- Dropped the rule above each subsection and the side rule on callouts.
+- Player and school columns are left-aligned in the five tables that list hitters.
+- README screenshots retaken.
+
 **Dec 4, 2026.** Source brought up to the published page. `report/study.Rmd` had
 been the Sep 13 file: no v8 restyle, no watchlist back test section, and the old
 tab behaviour. Rendering it would have overwritten the published page with a
