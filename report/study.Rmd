@@ -146,21 +146,26 @@ on seven draft classes and scored on the eighth.</p>
 </div>', format(sum(SAMP$drafted), big.mark = ",")))
 ```
 
-```{r cards, results='asis'}
-cat(sprintf('<div class="cards">
-<div><b>%s</b><span>Drafted college hitters</span></div>
-<div><b>%d</b><span>Draft classes, 2012 to 2022</span></div>
-<div><b>%d</b><span>Equations validated on draft classes they never saw</span></div>
-<div><b>%.2f&#215;</b><span>Worst case, real error vs. the error the tool advertises</span></div>
+```{r takeaways, results='asis'}
+cat(sprintf('<div class="takeaways">
+<p class="tk-h">What to do with it</p>
+<ul>
+<li><b>Discount college on-base hard.</b> A 70 point college on-base edge is
+about %s points at Double-A.</li>
+<li><b>Adjust contact and on-base for schedule below Triple-A.</b> Leave power
+unadjusted at every level.</li>
+<li><b>Use the watchlist as tiers, not as a board.</b> The same procedure
+separated the top and bottom quartile in %d of %d past draft classes.</li>
+</ul>
 </div>',
-format(sum(SAMP$drafted), big.mark = ","), nrow(SAMP),
-nrow(OOS), max(OOS$inflation)))
+sprintf("%.0f", 70 * eqv("OBP", "AA", "college_coef")),
+sum(BTC$act_gap > 0), nrow(BTC)))
 ```
 
 # Findings
 
-<p class="deck">Five results, each validated on draft classes the equations never
-saw. The supporting work is in the other tabs.</p>
+<p class="deck">Five results, then what to do with them. The supporting work is
+in the other tabs.</p>
 
 ```{r finds, results='asis'}
 f <- function(num, hed, txt) sprintf(
@@ -212,52 +217,6 @@ cat(f(sprintf("%.0f pts OBP", 1000 * CNV$college_points[CNV$trait == "OBP"]),
 cat('</div>')
 ```
 
-## How to read the numbers
-
-Six quantities appear throughout. They answer different questions and are easy to
-confuse, so they are defined once here.
-
-<div class="defs">
-<span class="lab">Definitions</span>
-<dl>
-<dt>Retention</dt>
-<dd>The slope of the equation. <b>How much of a college edge is still there</b> in
-pro ball. A retention of 0.25 means a 100 point college advantage comes back as
-25 points. It tells you how to convert a number, not how trustworthy that number
-is.</dd>
-
-<dt>Skill score</dt>
-<dd><b>How much projection error the college line removes</b> compared to
-assigning every hitter the league average. Zero means the college number told you
-nothing you could not have guessed. This is the usefulness measure.</dd>
-
-<dt>Ceiling and share captured</dt>
-<dd>A pro stat line measured over a few hundred plate appearances contains
-sampling noise, and nothing can predict noise. The ceiling is <b>the best
-correlation any method could reach</b> against that target. Share captured is how
-much of it the college line gets.</dd>
-
-<dt>Residual SD</dt>
-<dd><b>The typical miss on an individual hitter.</b> Roughly two thirds of hitters
-land within one residual SD of their projection and a third do not.</dd>
-
-<dt>Error inflation</dt>
-<dd><b>Whether the stated uncertainty is honest.</b> Realized error on unseen
-players divided by the error the equation advertises. 1.00 means the tool is
-telling the truth about how wrong it is. Anything much above 1.15 means it is
-overselling itself.</dd>
-
-<dt>Calibration slope</dt>
-<dd><b>Whether the extremes are overstated.</b> Below 1.00 means the highest and
-lowest projections are too spread out and should be pulled toward the middle
-before being quoted.</dd>
-</dl>
-</div>
-
-**Retention tells you how to convert a number, skill score tells you whether it
-was worth converting, and error inflation tells you whether to believe the error
-bar.**
-
 ## Recommendations
 
 - **Discount college on-base hard.** A 70 point college on-base gap is about
@@ -285,6 +244,9 @@ hitters. Sources are entirely public: NCAA season statistics and play-by-play,
 the MLB Stats API, and Baseball Savant. No club data is used anywhere. A hitter's
 line at a level is his complete record there, subject to a 150 plate appearance
 minimum.
+
+The terms used across the tabs, such as retention, skill score and residual SD,
+are defined at the start of the Appendix.
 
 # Watchlist
 
@@ -474,6 +436,7 @@ kable(t)
 
 Top 25 by projected Double-A index, as of `r WLM$as_of`.
 
+::: {.names-a}
 ```{r wl}
 w <- WL %>% filter(rank <= 25) %>%
   transmute(`#` = rank, Player = name, School = team, PA = pa,
@@ -486,6 +449,7 @@ w <- WL %>% filter(rank <= 25) %>%
             Contact = contact)
 kable(w)
 ```
+:::
 
 <p class="fignote">Sched is the strength-of-schedule percentile of the hitter's
 team in 2026, and the projection already applies it. Pctile is where the
@@ -500,6 +464,7 @@ does not project a middle-of-the-order major leaguer on its own, however loud.
 
 ## Where the equations disagree with the schedule
 
+::: {.names-a}
 ```{r sleep}
 sl <- WL %>% filter(sleeper == "True" | sleeper == TRUE) %>% head(12) %>%
   transmute(`#` = rank, Player = name, School = team,
@@ -509,6 +474,7 @@ sl <- WL %>% filter(sleeper == "True" | sleeper == TRUE) %>% head(12) %>%
             `Proj K%` = sprintf("%.1f", p_k))
 kable(sl, caption = "Projected inside the top 200 while facing a bottom-third schedule")
 ```
+:::
 
 These are the hitters the equations like *after* the schedule penalty has already
 been applied. The study finds that penalty is real for contact and on-base and
@@ -1409,6 +1375,7 @@ ggplot(PTS, aes(actual - proj)) +
 
 The 2022 class at Double-A, projected by equations fit without any 2022 data.
 
+::: {.names-b}
 ```{r demo22}
 d <- D22 %>% head(10) %>%
   transmute(Player = name, School = col_team, Pick = pick,
@@ -1417,9 +1384,11 @@ d <- D22 %>% head(10) %>%
             `OBP proj` = sprintf("%.3f", p_OBP), `OBP act` = sprintf("%.3f", a_OBP))
 kable(d)
 ```
+:::
 
 The same output for hitters who reached the major leagues.
 
+::: {.names-b}
 ```{r demoml}
 d <- DML %>% head(10) %>%
   transmute(Player = name, School = col_team, Pick = pick,
@@ -1428,9 +1397,11 @@ d <- DML %>% head(10) %>%
             `OBP proj` = sprintf("%.3f", p_OBP), `OBP act` = sprintf("%.3f", a_OBP))
 kable(d)
 ```
+:::
 
 ## Largest residuals
 
+::: {.names-b}
 ```{r misses}
 m <- MISS %>% transmute(Player = name, School = col_team,
                         `College ISO` = sprintf("%.3f", col_iso),
@@ -1442,6 +1413,7 @@ kable(m, caption = paste("Projections here come from the held-out fit for each",
                          "hitter's class, so they differ slightly from the",
                          "calculator, which uses the full-sample equations."))
 ```
+:::
 
 The upside residuals are physical development and swing change, neither
 observable in a college stat line. The downside residuals are college production
@@ -1531,6 +1503,52 @@ pipeline and this page but does not rebuild the list construction itself.
 
 <p class="deck">Supporting results, the tests that returned nothing, and what
 this cannot do.</p>
+
+## How to read the numbers
+
+Six quantities appear throughout. They answer different questions and are easy to
+confuse, so they are defined once here.
+
+<div class="defs">
+<span class="lab">Definitions</span>
+<dl>
+<dt>Retention</dt>
+<dd>The slope of the equation. <b>How much of a college edge is still there</b> in
+pro ball. A retention of 0.25 means a 100 point college advantage comes back as
+25 points. It tells you how to convert a number, not how trustworthy that number
+is.</dd>
+
+<dt>Skill score</dt>
+<dd><b>How much projection error the college line removes</b> compared to
+assigning every hitter the league average. Zero means the college number told you
+nothing you could not have guessed. This is the usefulness measure.</dd>
+
+<dt>Ceiling and share captured</dt>
+<dd>A pro stat line measured over a few hundred plate appearances contains
+sampling noise, and nothing can predict noise. The ceiling is <b>the best
+correlation any method could reach</b> against that target. Share captured is how
+much of it the college line gets.</dd>
+
+<dt>Residual SD</dt>
+<dd><b>The typical miss on an individual hitter.</b> Roughly two thirds of hitters
+land within one residual SD of their projection and a third do not.</dd>
+
+<dt>Error inflation</dt>
+<dd><b>Whether the stated uncertainty is honest.</b> Realized error on unseen
+players divided by the error the equation advertises. 1.00 means the tool is
+telling the truth about how wrong it is. Anything much above 1.15 means it is
+overselling itself.</dd>
+
+<dt>Calibration slope</dt>
+<dd><b>Whether the extremes are overstated.</b> Below 1.00 means the highest and
+lowest projections are too spread out and should be pulled toward the middle
+before being quoted.</dd>
+</dl>
+</div>
+
+**Retention tells you how to convert a number, skill score tells you whether it
+was worth converting, and error inflation tells you whether to believe the error
+bar.**
 
 ## Secondary results
 

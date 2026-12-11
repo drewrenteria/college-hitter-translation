@@ -29,8 +29,8 @@ font-variation-settings:"wdth" 118; letter-spacing:-.022em; text-wrap:balance;
 h4.author, h4.date{
 margin:0 calc(-1 * clamp(16px,4vw,44px)); padding:0 clamp(16px,4vw,44px);
 background:var(--band); color:#9C9892; display:block;
-font-size:11.5px; font-weight:600; font-variation-settings:"wdth" 62;
-text-transform:uppercase; letter-spacing:.2em;
+font-size:14px; font-weight:500; font-variation-settings:"wdth" 100;
+letter-spacing:0;
 }
 h4.author{padding-top:14px}
 h4.date{padding-bottom:30px}
@@ -44,8 +44,8 @@ box-shadow:0 -14px 0 0 var(--paper);
 overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{appearance:none; background:none; border:0; border-bottom:3px solid transparent;
-font-family:var(--f); font-size:11px; font-weight:700;
-font-variation-settings:"wdth" 62; letter-spacing:.16em; text-transform:uppercase;
+font-family:var(--f); font-size:14px; font-weight:600;
+font-variation-settings:"wdth" 100; letter-spacing:0;
 color:var(--mut2); padding:11px 15px 9px; cursor:pointer; white-space:nowrap;
 margin-bottom:-2px; transition:color .12s}
 .tab:hover{color:var(--ink)}
@@ -60,7 +60,7 @@ font-size:clamp(27px,4.4vw,38px); line-height:1.04; font-weight:800;
 font-variation-settings:"wdth" 112; letter-spacing:-.021em; text-wrap:balance;
 }
 h2{
-margin:42px 0 9px; padding-top:15px; border-top:1px solid var(--ink);
+margin:42px 0 9px; padding-top:15px;
 font-size:19.5px; font-weight:700; font-variation-settings:"wdth" 104;
 letter-spacing:-.012em; line-height:1.25; text-wrap:balance;
 }
@@ -97,8 +97,7 @@ column-gap:var(--gap); align-items:start; margin:24px 0}
 .mn{font-size:12.5px; line-height:1.42; color:var(--mut);
 font-variation-settings:"wdth" 70}
 .mn b{display:block; color:var(--ink); font-weight:700;
-font-variation-settings:"wdth" 62; text-transform:uppercase;
-letter-spacing:.11em; font-size:10.5px; margin-bottom:5px;
+font-variation-settings:"wdth" 78; letter-spacing:0; font-size:13px; margin-bottom:5px;
 font-variant-numeric:lining-nums}
 .mn code{background:none; padding:0; font-size:11.5px}
 
@@ -127,13 +126,11 @@ p:has(> img){max-width:none}
 .fignote{font-size:12.5px; line-height:1.42; color:var(--mut);
 font-variation-settings:"wdth" 70; margin:9px 0 26px; max-width:66ch}
 
-.callout{margin:22px 0; padding:0 0 0 18px; border-left:2px solid var(--rule);
+.callout{margin:22px 0; padding:0;
 max-width:64ch; background:none}
 .callout p{margin:0 0 10px} .callout p:last-child{margin:0}
-.callout .lab{display:block; font-size:10.5px; font-weight:700;
-font-variation-settings:"wdth" 62; text-transform:uppercase;
-letter-spacing:.13em; color:var(--ink); margin-bottom:7px}
-.warn{border-left-color:var(--acc)}
+.callout .lab{display:block; font-size:15px; font-weight:700;
+font-variation-settings:"wdth" 100; letter-spacing:0; color:var(--ink); margin-bottom:7px}
 .warn .lab{color:var(--acc)}
 
 .finds{display:block; margin:22px 0 8px; background:none; border:0}
@@ -169,13 +166,12 @@ font-weight:400; margin:0}
 
 .defs{background:none; border:0; border-top:2px solid var(--ink);
 border-bottom:2px solid var(--ink); padding:16px 0 18px; margin:26px 0}
-.defs .lab{display:block; font-size:10.5px; font-weight:700;
-font-variation-settings:"wdth" 62; text-transform:uppercase;
-letter-spacing:.13em; color:var(--acc); margin-bottom:13px}
+.defs .lab{display:block; font-size:15px; font-weight:700;
+font-variation-settings:"wdth" 100; letter-spacing:0; color:var(--acc); margin-bottom:13px}
 .defs dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 22px;
 align-items:baseline}
-.defs dt{font-size:12px; font-weight:700; font-variation-settings:"wdth" 62;
-text-transform:uppercase; letter-spacing:.08em; color:var(--ink); white-space:nowrap}
+.defs dt{font-size:14.5px; font-weight:700; font-variation-settings:"wdth" 100;
+letter-spacing:0; color:var(--ink); white-space:nowrap}
 .defs dd{margin:0; font-size:15px; line-height:1.48; color:var(--ink2)}
 .defs dd b{color:var(--ink); font-weight:700}
 
@@ -189,12 +185,11 @@ font-variant-numeric:lining-nums tabular-nums}
 
 .calc{background:var(--sunk); border:0; border-top:3px solid var(--ink);
 padding:18px 20px 20px; margin:26px 0}
-.calc .lab{display:block; font-size:10.5px; font-weight:700;
-font-variation-settings:"wdth" 62; text-transform:uppercase;
-letter-spacing:.13em; color:var(--acc); margin-bottom:13px}
+.calc .lab{display:block; font-size:15px; font-weight:700;
+font-variation-settings:"wdth" 100; letter-spacing:0; color:var(--acc); margin-bottom:13px}
 .calcgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:11px; margin-bottom:15px}
-.calcgrid label{display:block; font-size:9.5px; font-weight:700;
-font-variation-settings:"wdth" 62; text-transform:uppercase; letter-spacing:.1em;
+.calcgrid label{display:block; font-size:12.5px; font-weight:700;
+font-variation-settings:"wdth" 78; letter-spacing:0;
 color:var(--mut); margin-bottom:4px}
 .calcgrid input{width:100%; font-family:var(--f); font-size:15px;
 font-variation-settings:"wdth" 70; font-variant-numeric:tabular-nums;
@@ -202,9 +197,10 @@ padding:7px 8px; border:1px solid var(--rule); background:var(--paper);
 color:var(--ink)}
 .calcgrid input:focus{outline:2px solid var(--acc); outline-offset:-2px; border-color:var(--acc)}
 .sched{display:flex; align-items:center; gap:12px; margin-bottom:15px;
-font-size:11.5px; font-weight:600; font-variation-settings:"wdth" 62;
-text-transform:uppercase; letter-spacing:.1em; color:var(--mut)}
+font-size:13.5px; font-weight:600; font-variation-settings:"wdth" 78;
+letter-spacing:0; color:var(--mut)}
 .sched input[type=range]{flex:1; max-width:340px; accent-color:var(--acc)}
+.sched #s_txt{display:block}
 .sched b{color:var(--ink); font-variant-numeric:tabular-nums; min-width:3.2em;
 font-variation-settings:"wdth" 70; letter-spacing:0}
 #calcout{overflow-x:auto}
@@ -228,8 +224,8 @@ padding:14px 0 16px; margin:30px 0 10px; columns:2; column-gap:44px}
 #TOC>ul{margin:0; padding-left:0; list-style:none}
 #TOC ul{margin:2px 0; padding-left:13px; list-style:none}
 #TOC ul li{margin:2px 0; break-inside:avoid}
-#TOC>ul>li{font-weight:700; margin-top:7px; font-variation-settings:"wdth" 62;
-text-transform:uppercase; letter-spacing:.09em; font-size:11px}
+#TOC>ul>li{font-weight:700; margin-top:7px; font-variation-settings:"wdth" 78;
+letter-spacing:0; font-size:13px}
 #TOC>ul>li:first-child{margin-top:0}
 #TOC ul ul li{font-size:12.5px; color:var(--mut); font-weight:400;
 text-transform:none; letter-spacing:0; font-variation-settings:"wdth" 78}
@@ -249,7 +245,7 @@ body{font-size:16px}
 .defs dt{margin-top:9px}
 #TOC{columns:1}
 .deck, .lede p{font-size:17px}
-.tab{font-size:10.5px; padding:10px 11px 8px}
+.tab{font-size:13px; padding:10px 11px 8px}
 table{font-size:12.5px}
 th,td{padding:4px 8px}
 }
@@ -259,6 +255,18 @@ th,td{padding:4px 8px}
 .tabhead{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.g:has(> .body > h2:first-child){margin-top:40px; padding-top:14px; border-top:1px solid var(--ink)}
+.g:has(> .body > h2:first-child){margin-top:40px; padding-top:14px}
 .g:has(> .body > h2:first-child) > .body > h2{margin-top:0; padding-top:0; border-top:none}
 .g:has(> .body > h2:first-child) > .rail{padding-top:4px}
+
+/* What to do with it: three takeaways under the lede, in place of the stat strip */
+.takeaways{margin:22px 0 10px; max-width:58ch}
+.takeaways .tk-h{font-size:18px; font-weight:700; color:var(--ink); margin:0 0 6px}
+.takeaways ul{margin:0; padding-left:20px}
+.takeaways li{font-size:17px; line-height:1.5; color:var(--ink2); margin:0 0 6px}
+.takeaways li b{color:var(--ink); font-weight:700}
+
+/* Player and school read left, like names do */
+.names-a th:nth-child(2), .names-a td:nth-child(2),
+.names-a th:nth-child(3), .names-a td:nth-child(3),
+.names-b th:nth-child(2), .names-b td:nth-child(2){text-align:left}
