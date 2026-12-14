@@ -44,7 +44,7 @@ than the 50th. Comparing hitters on equal runway roughly doubles the late-round 
 ## Takeaways
 
 - **Trust college strikeout rate.** It keeps three quarters of its edge at Double-A.
-- **Discount college on-base and power hard.** A 70-point college on-base gap is worth
+- **Discount college on-base and power.** A 70-point college on-base gap is worth
   about 17 points at Double-A.
 - **Adjust contact and on-base for schedule below Triple-A. Do not adjust power for
   conference above A-ball.**
