@@ -55,7 +55,7 @@ than the 50th. Comparing hitters on equal runway roughly doubles the late-round 
 - **Compare late-round hit rates on equal runway.** Otherwise the comparison measures
   promotion policy, not scouting.
 
-## The translator
+## Translator
 
 Type in a college line and the schedule it came against, and the page returns the line
 that profile has historically produced at each level, with the expected miss on an
@@ -64,7 +64,7 @@ individual hitter. The equations are also in
 [`report/data/translation_equations.csv`](report/data/translation_equations.csv).
 
 ![The translator calculator](screenshots/02-translator.png)
-*The live calculator on the translator tab. The last column is the expected miss on one hitter.*
+*The live calculator on the Translator tab. The last column is the expected miss on one hitter.*
 
 ## The 2027 watchlist
 
