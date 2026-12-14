@@ -543,7 +543,7 @@ no baserunning, no medical, no makeup. A projected index says what the bat has
 historically become and nothing else.</p>
 </div>
 
-# The translator
+# Translator
 
 <p class="deck">Each equation is linear. The professional rate equals an
 intercept plus a slope applied to the college rate, with a schedule term where it

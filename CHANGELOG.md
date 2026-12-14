@@ -1,5 +1,7 @@
 # Changelog
 
+**Dec 13, 2026.** Tab renamed from "The translator" to "Translator."
+
 **Dec 11, 2026.** Findings tab reorganized so the first screen says what to do
 with the results, and the page's labels toned down.
 

@@ -5,7 +5,7 @@ How the three deliverables are built, and the gotchas hit along the way.
 ## The study page
 
 `report/study.Rmd` renders to `study.html`, a self-contained page with six tabs:
-Findings, Watchlist, The translator, Evaluation, Validation, Appendix.
+Findings, Watchlist, Translator, Evaluation, Validation, Appendix.
 
 ```
 cd report
